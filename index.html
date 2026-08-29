@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAFTS IT | Kayabwe - CSS Buttons Fix</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#050a1a;color:#eaf2ff;padding-bottom:280px;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#00ff88,#00d2ff);width:0%;z-index:99999}
+/* LOADER CSS ONLY */
+#loader{position:fixed;inset:0;background:#050a1a;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hideLoader 0.6s forwards 2s}
+@keyframes hideLoader{to{opacity:0;visibility:hidden;pointer-events:none}}
+.loader-wrap{position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center}
+.loader-ring{width:90px;height:90px;border:4px solid rgba(0,255,136,0.12);border-top:4px solid #00ff88;border-radius:50%;animation:spin 0.85s linear infinite}
+.loader-logo{position:absolute;color:#00ff88;font-weight:900;font-size:26px}
+#loader h1{color:#00ff88;font-size:17px;letter-spacing:4px;font-weight:900;margin-top:18px}
+#loader p{color:#5a7090;font-size:9px;margin-top:7px;letter-spacing:2px}
+.dots{margin-top:12px;display:flex;gap:7px}
+.dots i{width:7px;height:7px;background:#00ff88;border-radius:50%;display:inline-block;animation:bDot 1s infinite}
+.dots i:nth-child(2){animation-delay:0.2s}.dots i:nth-child(3){animation-delay:0.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bDot{0%,100%{transform:translateY(0);opacity:0.3}50%{transform:translateY(-7px);opacity:1}}
+.header{background:radial-gradient(600px at 50% -20%,#1a3a8a 0%,#06102e 45%,#050a1a 80%);padding:22px 16px;text-align:center;border-bottom:1px solid rgba(0,255,136,0.15)}
+.badge{display:inline-flex;gap:6px;background:rgba(0,255,136,0.12);border:1px solid #00ff88;color:#00ff88;padding:6px 14px;border-radius:30px;font-size:9px;font-weight:900}
+.badge i{width:6px;height:6px;background:#00ff88;border-radius:50%;display:inline-block}
+.logo{width:72px;height:72px;background:#000;border-radius:20px;border:2px solid #00ff88;margin:14px auto 10px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#00ff88;font-weight:900;box-shadow:0 0 30px rgba(0,255,136,0.6)}
+.header h1{font-size:34px;font-weight:900;letter-spacing:4px;color:#fff}
+.header h2{font-size:11px;letter-spacing:5px;color:#00ff88;margin:8px 0;font-weight:900}
+.header p{font-size:11px;color:#8ab4ff;margin-bottom:14px}
+.btn{padding:12px 22px;border-radius:30px;font-weight:900;font-size:12px;display:inline-block;margin:5px;border:none;cursor:pointer;text-decoration:none}
+.btn-green{background:linear-gradient(135deg,#00ff88,#00e676);color:#000}
+.btn-dark{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff}
+
+/* CSS ONLY PAGE SWITCH - NO JS NEEDED */
+input[name="page"]{display:none}
+.page{display:none}
+#radio-home:checked ~ .container #home{display:block;animation:up .4s}
+#radio-services:checked ~ .container #services{display:block;animation:up .4s}
+#radio-reviews:checked ~ .container #reviews{display:block;animation:up .4s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV LABELS */
+.bottom-nav{position:fixed;bottom:85px;left:12px;right:12px;background:rgba(10,15,33,0.98);border:1px solid rgba(120,150,220,0.25);border-radius:40px;display:flex;padding:6px;z-index:10001;box-shadow:0 20px 50px rgba(0,0,0,0.9)}
+.bottom-nav label{flex:1;padding:14px 4px;border-radius:30px;font-weight:900;background:transparent;color:#6b84a8;font-size:11px;cursor:pointer;text-align:center;transition:0.2s;display:block}
+#radio-home:checked ~ .bottom-nav label[for="radio-home"]{background:#fff;color:#000;box-shadow:0 6px 18px rgba(255,255,255,0.25)}
+#radio-services:checked ~ .bottom-nav label[for="radio-services"]{background:#fff;color:#000;box-shadow:0 6px 18px rgba(255,255,255,0.25)}
+#radio-reviews:checked ~ .bottom-nav label[for="radio-reviews"]{background:#fff;color:#000;box-shadow:0 6px 18px rgba(255,255,255,0.25)}
+
+.container{max-width:700px;margin:0 auto;padding:12px 14px}
+.card{background:#1e2642;border:1px solid rgba(120,150,220,0.18);border-radius:22px;padding:20px;margin:16px 0}
+.card h3{font-size:12px;color:#00ff88;margin-bottom:16px;font-weight:900;display:flex;gap:8px;align-items:center}
+.card h3:before{content:"";width:4px;height:16px;background:#00ff88;border-radius:3px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:#1e2a4a;border:1px solid rgba(120,150,220,0.18);border-radius:18px;padding:14px;text-align:center}
+.stat b{font-size:20px;color:#fff;display:block}
+.stat small{font-size:8px;color:#00ff88;font-weight:900;display:block;margin:4px 0}
+.stat span{font-size:9px;color:#6b84a8}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trust div{background:rgba(18,26,51,0.8);border:1px dashed rgba(0,255,136,0.35);border-radius:14px;padding:14px;text-align:center;color:#7ea0d0;font-size:10px}
+.trust b{color:#fff;display:block;font-size:11px;margin-bottom:4px}
+.service{background:#1e2744;border:1px solid rgba(120,150,220,0.18);padding:16px;border-radius:18px;margin:12px 0;display:flex;align-items:center;gap:14px}
+.icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.p1{background:linear-gradient(135deg,#ff5a5a,#ff1e56)}.p2{background:linear-gradient(135deg,#00d2ff,#3a7bd5)}.p3{background:linear-gradient(135deg,#f6d365,#fda085)}.p4{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}.p5{background:linear-gradient(135deg,#00ff88,#00cc6a)}.p6{background:linear-gradient(135deg,#ff758c,#ff7eb3)}
+.s-text{flex:1}.s-text strong{font-size:14px;color:#fff;display:block}.s-text em{font-size:10.5px;color:#8aa0c0;display:block;margin-top:3px;font-style:normal}
+.price{background:#060a14;border:1.5px solid #00ff88;color:#00ff88;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.calc-select{width:100%;padding:14px;border-radius:14px;border:2px solid #00ff88;background:#080e22;color:#fff;margin:8px 0;font-size:13px;font-weight:700}
+.calc-result{background:linear-gradient(135deg,#00ff88,#00d2ff);color:#000;border-radius:18px;padding:18px;text-align:center;margin:14px 0}
+.calc-result b{font-size:26px;display:block}
+.map-frame{width:100%;height:280px;border:2px solid #00ff88;border-radius:18px;overflow:hidden;margin:12px 0;background:#000}.map-frame iframe{width:100%;height:100%;border:0}
+.review{background:#131b34;border:1px solid rgba(255,235,59,0.2);border-radius:16px;padding:16px;margin:12px 0;position:relative}.badge-star{position:absolute;top:-8px;right:14px;background:#ffeb3b;color:#000;font-size:8px;font-weight:900;padding:4px 10px;border-radius:20px}.review b{color:#fff;font-size:12px}.review p{font-size:11px;color:#a8bddc;margin-top:6px}
+.input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(120,150,220,0.25);background:#080e22;color:#fff;margin:7px 0;font-size:13px;outline:none}.send{width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#00ff88,#00d2ff);color:#000;font-weight:900;font-size:13px;cursor:pointer}
+.footer{text-align:center;padding:22px 16px 120px 16px;color:#4a5f82;font-size:10px}
+.float{position:fixed;z-index:9999;display:flex;align-items:center;justify-content:center;font-weight:900;border-radius:50%;width:54px;height:54px;box-shadow:0 8px 24px rgba(0,0,0,0.6);cursor:pointer;border:2.5px solid #fff;color:#fff;font-size:11px;bottom:160px;text-decoration:none}.wa{right:12px;background:#25D366}.call{left:12px;background:#0d5bff}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="loader"><div class="loader-wrap"><div class="loader-ring"></div><div class="loader-logo">IT</div></div><h1>SHAFTS IT</h1><p>LOADING SYSTEM v3.0...</p><div class="dots"><i></i><i></i><i></i></div></div>
+
+<!-- RADIO BUTTONS FOR CSS-ONLY NAV - THIS FIXES BUTTONS -->
+<input type="radio" name="page" id="radio-home" checked>
+<input type="radio" name="page" id="radio-services">
+<input type="radio" name="page" id="radio-reviews">
+
+<div class="header">
+<div class="badge"><i></i> LIVE - KAYABWE - 8AM TO 9PM</div>
+<div class="logo">IT</div>
+<h1>SHAFTS IT</h1>
+<h2>PHONE SOFTWARE DOCTOR</h2>
+<p>Kayabwe Town Center, Mpigi - Masaka Road</p>
+<a class="btn btn-green" href="https://wa.me/256742294974?text=Hello%20SHAFTS%20IT" target="_blank">WHATSAPP 0742294974</a>
+<a class="btn btn-dark" href="tel:+256742294974">CALL NOW</a>
+</div>
+
+<div class="container">
+<div id="home" class="page">
+<div class="stats"><div class="stat"><b>500+</b><small>CLIENTS</small><span>Trusted</span></div><div class="stat"><b>30MIN</b><small>FAST FIX</small><span>Average</span></div><div class="stat"><b>4.9/5</b><small>RATING</small><span>Google</span></div></div>
+<div class="card"><h3>WHY KAYABWE TRUSTS SHAFTS IT</h3><div class="trust"><div><b>No Data Loss</b>Photos safe</div><div><b>7 Days Warranty</b>Free re-check</div><div><b>Cheap Price</b>10k-30k only</div><div><b>Same Day</b>30min fix</div></div></div>
+
+<div class="card" style="border:1.5px solid #00ff88">
+<h3>PRICE CALCULATOR - KNOW PRICE BEFORE COMING</h3>
+<p style="font-size:11px;color:#a8c0e0;line-height:1.6;margin-bottom:12px;background:rgba(0,255,136,0.08);padding:12px;border-radius:12px;border-left:3px solid #00ff88">
+<b style="color:#00ff88">How it works:</b> Not sure how much you will pay? Simply select your phone problem below. We will show you the <b style="color:#fff">exact price in UGX</b> instantly - No hidden charges!
+</p>
+<label style="font-size:10px;color:#00ff88;font-weight:900;margin-bottom:6px;display:block">STEP 1: SELECT YOUR PHONE PROBLEM:</label>
+<select id="calc" class="calc-select" onchange="var v=this.value;if(!v)return;document.getElementById('calcPrice').innerText=v+',000 UGX';document.getElementById('calcResult').style.display='block';">
+<option value="">-- Tap here to select problem --</option>
+<option value="10">1. Phone Very Slow - Hanging and lagging - 10K UGX</option>
+<option value="10">2. Internet Not Working - 4G / APN / MTN & Airtel - 10K UGX</option>
+<option value="10">3. App Has Stopped - WhatsApp, Facebook Not Opening - 10K UGX</option>
+<option value="15">4. System Update Failed - Phone Stuck on Logo - 15K UGX</option>
+<option value="20">5. FRP Lock - Phone Asking for Gmail Account - 20K UGX</option>
+<option value="15">6. Virus & Ads Popup - Too Many Adverts - 15K UGX</option>
+</select>
+<p style="font-size:9px;color:#6b84a8;text-align:center;margin-top:6px">Example: Slow + Internet = only 10K, not 20K!</p>
+<div id="calcResult" class="calc-result" style="display:none">
+<span style="font-size:11px;font-weight:900;background:#000;color:#00ff88;padding:5px 12px;border-radius:20px">YOUR EXACT PRICE:</span>
+<b id="calcPrice" style="margin-top:12px">10,000 UGX</b>
+<div style="background:rgba(0,0,0,0.15);border-radius:12px;padding:10px;margin:12px 0;text-align:left">
+<p style="font-size:10.5px;color:#000;font-weight:900">What you get:</p>
+<p style="font-size:10px;color:#111;line-height:1.6">• 30 minutes fast fix - Same day<br>• No data loss - Photos 100% safe<br>• 7 days warranty - Free re-check<br>• Pay only AFTER phone is fixed!</p>
+</div>
+<a class="btn" style="background:#000;color:#00ff88;width:100%;padding:15px;text-align:center;display:block" href="https://wa.me/256742294974?text=Hello%20I%20want%20to%20book" target="_blank">BOOK ON WHATSAPP</a>
+</div>
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,#00ff88,#00d2ff);color:#000;text-align:center"><h3 style="color:#000">TODAY SPECIAL OFFER</h3><p style="font-size:32px;font-weight:900">10,000 UGX</p><p style="font-size:11px;font-weight:800">Slow Phone + Internet + Virus - All 3 for 10K Only!</p><a class="btn" style="background:#000;color:#00ff88;margin-top:12px" href="https://wa.me/256742294974?text=I%20want%20TODAY%2010K%20offer" target="_blank">CLAIM ON WHATSAPP</a></div>
+<div class="card"><h3>FIND US - GOOGLE MAP</h3><div class="map-frame"><iframe src="https://www.google.com/maps?q=Kayabwe+Town+Uganda&z=15&output=embed" loading="lazy"></iframe></div><a class="btn btn-green" style="width:100%;margin-top:10px;text-align:center;display:block" href="https://www.google.com/maps/search/?api=1&query=Kayabwe+Town+Uganda" target="_blank">GET DIRECTIONS</a></div>
+</div>
+
+<div id="services" class="page">
+<div class="card">
+<h3>6 EXPERT FIXES</h3>
+<div class="service"><div class="icon p1"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="s-text"><strong>Phone Very Slow</strong><em>Make fast in 20 mins - No data loss</em></div><div class="price">10K</div></div>
+<div class="service"><div class="icon p2"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M1.42 9a16 16 0 0 1 21.16 0" fill="none" stroke="#fff" stroke-width="2.2"/></svg></div><div class="s-text"><strong>Internet / APN / 4G</strong><em>MTN / Airtel full 4G settings</em></div><div class="price">10K</div></div>
+<div class="service"><div class="icon p3"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/></svg></div><div class="s-text"><strong>App Has Stopped</strong><em>WhatsApp / FB crash fix</em></div><div class="price">10K</div></div>
+<div class="service"><div class="icon p4"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M21 3v6h-6" fill="none" stroke="#fff" stroke-width="2.2"/></svg></div><div class="s-text"><strong>System Update Failed</strong><em>Logo stuck / Bootloop recovery</em></div><div class="price">15K</div></div>
+<div class="service"><div class="icon p5"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.2"/></svg></div><div class="s-text"><strong>FRP / Google Lock</strong><em>Remove Google account lock</em></div><div class="price">20K</div></div>
+<div class="service"><div class="icon p6"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="#fff" stroke-width="2.2"/></svg></div><div class="s-text"><strong>Virus / Ads Popup</strong><em>Clean virus & annoying ads</em></div><div class="price">15K</div></div>
+</div>
+</div>
+
+<div id="reviews" class="page">
+<div class="card"><h3>REAL 5 STAR REVIEWS</h3><div class="review"><div class="badge-star">5.0 STARS</div><b>John - Kayabwe</b><p>"Professional work! 20 minutes! Price calculator very helpful."</p></div><div class="review"><div class="badge-star">5.0 STARS</div><b>Sarah - Mpigi</b><p>"Pro IT! Website now works perfect!"</p></div><div class="review"><div class="badge-star">5.0 STARS</div><b>Musa - Masaka Rd</b><p>"MTN APN fixed, 4G full! Knew price before coming."</p></div></div>
+<div class="card"><h3>SEND YOUR PROBLEM</h3><input id="cname" class="input" placeholder="Your Name"><textarea id="cmsg" class="input" placeholder="What is wrong with your phone?" style="height:80px"></textarea><a class="send" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/256742294974?text=Hello%20I%20have%20a%20problem" target="_blank">SEND TO WHATSAPP</a></div>
+</div>
+</div>
+
+<div class="footer">SHAFTS IT - Kayabwe - 0742294974 - CSS Fixed Edition - Buttons Work Without JavaScript</div>
+<a class="float call" href="tel:+256742294974">CALL</a>
+<a class="float wa" href="https://wa.me/256742294974?text=Hello%20SHAFTS%20IT" target="_blank">WA</a>
+
+<!-- CSS ONLY BOTTOM NAV - NO JS - WILL WORK 100% -->
+<div class="bottom-nav">
+<label for="radio-home">HOME</label>
+<label for="radio-services">SERVICES</label>
+<label for="radio-reviews">REVIEWS</label>
+</div>
+
+</body>
+  </html>
